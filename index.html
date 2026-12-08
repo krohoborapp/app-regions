@@ -111,6 +111,7 @@ $('f').addEventListener('submit',async e=>{
     $('err').textContent='';await search(raw);return}
   $('err').textContent='';const my=++run;done=0;C.forEach(x=>{x.r=null;x.p='';x.err=false});
   $('nm').textContent='';$('app').style.display='none';$('bar').style.display='block';$('tools').style.display='flex';
+  const pr=document.querySelector('.promo');pr.style.margin='34px 0 6px';$('g').after(pr);
   render();
   const q=C.slice();let i=0;
   await Promise.all(Array.from({length:40},async()=>{while(i<q.length&&my===run){const x=q[i++];await one(x,id,my);if(my===run){done++;render()}}}));
