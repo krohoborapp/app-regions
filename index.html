@@ -61,7 +61,7 @@ function render(){
   $('top').textContent=key;
   const q=$('s').value.trim().toLowerCase();
   $('g').innerHTML=C.slice().sort((a,b)=>rank(a)-rank(b)||ti(a)-ti(b)||a.n.localeCompare(b.n,'ru')).filter(x=>(mode==='all'||(mode==='ok'&&x.r===true)||(mode==='no'&&x.r===false))&&(!q||x.n.toLowerCase().includes(q)||x.c===q)).map(x=>
-   '<div class="c '+(x.r===true?'ok':x.r===false?'no':'wait')+'"><span class="fl">'+flag(x.c)+'</span><span class="nn">'+x.n+'</span>'+(x.r===true?'<span class="ck">✓</span>':x.r===false?'<span class="cx">✕</span>':'<span class="sp"></span>')+'</div>').join('');
+   '<div class="c '+(x.r===true?'ok':x.r===false?'no':'wait')+'"><span class="fl">'+flag(x.c)+'</span><span class="nn">'+x.n+'</span>'+(x.r===true?'<span class="pr">'+(x.p||'')+'</span>':'')+(x.r===true?'<span class="ck">✓</span>':x.r===false?'<span class="cx">✕</span>':'<span class="sp"></span>')+'</div>').join('');
   const ok=C.filter(x=>x.r===true).length;
   $('sum').textContent=done<C.length?('Проверено '+done+' из '+C.length+', найдено: '+ok):('Доступно в '+ok+' из '+C.length+' стран');
   $('bar').firstElementChild.style.width=(done/C.length*100)+'%';
