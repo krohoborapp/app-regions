@@ -90,15 +90,22 @@ async function one(x,id,my){
   }
   if(my===run)x.r=false,x.err=true;
 }
+let CAT=[];
+fetch('https://raw.githubusercontent.com/krohoborapp/krohobor/main/catalog.txt').then(r=>r.ok?r.text():'').then(t=>{
+  for(const l of t.split('\n')){if(l.startsWith('#'))continue;const m=l.match(/^(.*):\s*(\d{6,})\s*\|\s*([^|]*)/);if(m)CAT.push({n:m[1].trim(),id:m[2],w:(m[1]+' '+m[3]).toLowerCase()})}}).catch(()=>{});
+function fromCatalog(t){const q=t.toLowerCase().trim();return CAT.filter(x=>x.w.includes(q)).slice(0,8)}
 async function search(t){
   $('pick').innerHTML='<div class="top">Ищу…</div>';
   const seen=new Map();
   await Promise.all(['us','ru','tr','kz','gb','de'].map(async c=>{try{
     const d=await api('https://itunes.apple.com/search?entity=software&limit=6&term='+encodeURIComponent(t)+'&country='+c);
     for(const a of d.results||[])if(!seen.has(a.trackId))seen.set(a.trackId,a)}catch(e){}}));
-  const list=[...seen.values()].slice(0,12);
-  if(!list.length){$('pick').innerHTML='';$('err').textContent='Ничего не нашёл. Попробуй написать по-английски или вставь ссылку из App Store.';return}
+  const cl=fromCatalog(t);const ids=new Set(cl.map(x=>x.id));
+  const list=[...seen.values()].filter(a=>!ids.has(String(a.trackId))).slice(0,12);
+  if(!list.length&&!cl.length){$('pick').innerHTML='';$('err').textContent='Ничего не нашёл. Попробуй написать по-английски или вставь ссылку из App Store.';return}
   const box=document.createElement('div');const h=document.createElement('h4');h.textContent='Выбери нужное приложение';box.appendChild(h);
+  if(cl.length){h.textContent='Из каталога Димы';for(const c of cl){const it=document.createElement('div');it.className='it';const d=document.createElement('div');const n=document.createElement('b');n.textContent=c.n;const sm=document.createElement('small');sm.textContent='Номер '+c.id;d.append(n,sm);it.append(d);it.onclick=()=>{$('q').value=c.id;$('pick').innerHTML='';$('f').requestSubmit()};box.appendChild(it)}
+    if(list.length){const h2=document.createElement('h4');h2.textContent='Из App Store';box.appendChild(h2)}}
   for(const a of list){const it=document.createElement('div');it.className='it';
     const im=document.createElement('img');im.src=a.artworkUrl100||'';const d=document.createElement('div');
     const n=document.createElement('b');n.textContent=a.trackName;const sm=document.createElement('small');sm.textContent=a.artistName;
